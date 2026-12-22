@@ -82,56 +82,20 @@ def main():
         ('classifier', MultinomialNB(alpha=0.1))
     ])
 
-    print("Training the model...")
+    # 3. Train and save the model for Python and the website
     pipeline.fit(X_train, y_train)
-
     joblib.dump(pipeline, "spam_detector.pkl")
-    pipeline = joblib.load("spam_detector.pkl")
     export_model(pipeline)
 
-    # 3. Cross Validation
+    # 4. Return evaluation results without printing them
     scores = cross_val_score(pipeline, X_train, y_train, cv=CV_FOLDS)
-    print("Cross Validation Scores:", scores)
-    print(f"Average CV Accuracy: {scores.mean():.2%}")
-
-    # 4. Make predictions on the test set
-    print("Evaluating the model...\n")
     predictions = pipeline.predict(X_test)
-    accuracy = accuracy_score(y_test, predictions)
-    print(f"Accuracy: {accuracy:.2%}")
-
-    # 5. Output the official results
-    print("Confusion Matrix:")
-    print(confusion_matrix(y_test, predictions))
-
-    print("\nClassification Report:")
-    print(classification_report(y_test, predictions, zero_division=0))
-
-    # 6. Test custom messages
-    new_messages = [
-        "See you tomorrow.",
-        "Can you pick up milk?",
-        "Congratulations! You won $5000!",
-        "Click here to claim your reward.",
-        "Meeting starts at 3 PM.",
-        "URGENT! Verify your bank account now."
-    ]
-
-    print("\n--- Testing Custom Messages ---")
-    custom_predictions = pipeline.predict(new_messages)
-    probabilities = pipeline.predict_proba(new_messages)
-
-    for msg, pred, prob in zip(new_messages, custom_predictions, probabilities):
-        confidence = max(prob)
-        print(msg)
-        print("Prediction:", pred)
-        print(f"Confidence: {confidence:.2%}\n")
-
-    classes = pipeline.classes_
-    for msg, probs in zip(new_messages, probabilities):
-        print(msg)
-        for label, p in zip(classes, probs):
-            print(f"{label}: {p:.2%}")
+    return {
+        "cv_scores": scores,
+        "accuracy": accuracy_score(y_test, predictions),
+        "confusion_matrix": confusion_matrix(y_test, predictions),
+        "report": classification_report(y_test, predictions, output_dict=True, zero_division=0)
+    }
 
 
 if __name__ == "__main__":
