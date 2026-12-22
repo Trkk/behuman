@@ -16,7 +16,7 @@ I used TF-IDF to convert text messages into numerical features and Multinomial N
 
 Before training, I cleaned the dataset and removed duplicate messages to prevent the same message from appearing in both the training and testing sets.
 
-I split the remaining dataset into 80% training data and 20% testing data. I also used five-fold cross-validation to compare two smoothing values for Naive Bayes.
+I used 80% of the dataset to train the model and the remaining 20% to test it. I also used five-fold cross-validation to see how consistently the model performed across different subsets of the training data.
 
 After training, I exported the model parameters to JSON so the website could make predictions using JavaScript.
 
