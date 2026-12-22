@@ -2,9 +2,6 @@
 
 Check an English SMS or a cropped screenshot in your browser. Tesseract.js extracts editable text. A TF-IDF and multinomial Naive Bayes pipeline scores words and word pairs. Messages and screenshots stay local. The classifier can miss new scams and cannot verify a link or sender.
 
-## GitHub Pages
-
-Create a blank public repository named behuman. Upload the contents of the extracted project so docs/index.html sits directly under docs at the repository root. Commit to main. Under Settings → Pages, select Deploy from a branch, main and /docs, then Save. Use Visit site after deployment. Keep the entire docs folder together, including the OCR files. The CSV and Python model are unnecessary for hosting.
 
 ## Try locally
 
