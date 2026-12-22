@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>BeHuman · Message checker</title>
+<link rel="stylesheet" href="style.css">
+<script defer src="model.js"></script><script defer src="tesseract.min.js"></script><script defer src="app.js"></script></head>
+<body>
+<svg style="display:none" xmlns="http://www.w3.org/2000/svg">
+<symbol id="shield" viewBox="0 0 32 36"><path d="M16 1Q23 5 30 6V16Q29 29 16 35Q3 29 2 16V6Q9 5 16 1" fill="#10735d" stroke="none"/><path d="m9.5 17 4.5 4.5 8.5-9" stroke="white" stroke-width="3"/></symbol>
+<symbol id="info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.5"/><path d="M9 9a3 3 0 1 1 4.5 2.6Q12 12.5 12 14m0 3v.1"/></symbol>
+<symbol id="lock" viewBox="0 0 24 24"><rect x="5" y="10" width="14" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3m-4 5v2"/></symbol>
+<symbol id="chat" viewBox="0 0 24 24"><path d="M5 3h14q3 0 3 3v10q0 3-3 3H9l-6 3V6q0-3 2-3Z"/><path d="M8 9h9m-9 5h6"/></symbol>
+<symbol id="pic" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="3"/><circle cx="9" cy="9" r="1.8"/><path d="m5 20 10-10 6 6"/></symbol>
+<symbol id="scan" viewBox="0 0 24 24"><path d="M3 8V5q0-2 2-2h3m8 0h3q2 0 2 2v3m0 8v3q0 2-2 2h-3m-8 0H5q-2 0-2-2v-3M2 12h20"/></symbol>
+<symbol id="paste" viewBox="0 0 24 24"><rect x="8" y="2" width="8" height="5" rx="2"/><path d="M8 4H6Q4 4 4 6v14q0 2 2 2h12q2 0 2-2V6q0-2-2-2h-2M9 12h6m-6 5h4"/></symbol>
+</svg>
+<header><div class="brand"><svg><use href="#shield"/></svg>BeHuman</div>
+<button id="help"><svg><use href="#info"/></svg>How it works</button></header>
+<main>
+<svg class="birds" viewBox="0 0 120 60"><path d="M5 30q10-2 17 6 4-10 15-12M49 10q8-2 14 5 4-8 12-10m5 40q7-1 12 5 3-7 10-8"/></svg>
+<h1>Is this message <em>spam?</em></h1>
+<p class="sub">Paste a text or upload a screenshot to check for spam.</p>
+<section>
+<div class="tabs"><button id="textTab" aria-pressed="true"><svg><use href="#chat"/></svg>Text message</button><button id="imageTab" aria-pressed="false"><svg><use href="#pic"/></svg>Screenshot</button></div>
+<div id="editor">
+<textarea aria-label="Message to check" placeholder="Paste or type your message here…" maxlength="5000" spellcheck="false"></textarea>
+<div class="actions"><button id="clip"><svg><use href="#paste"/></svg>Paste</button><button id="clear" hidden>Clear</button><span id="count">0 / 5,000</span></div>
+</div>
+<div id="upload" hidden><button id="browse"><svg><use href="#pic"/></svg><strong>Choose a screenshot</strong>or drop or paste an image here<small>PNG, JPG or WebP up to 10 MB</small></button>
+<input type="file" accept="image/png,image/jpeg,image/webp" hidden></div>
+<p role="status" id="status" hidden></p>
+<button id="check"><svg><use href="#scan"/></svg>Check for spam</button>
+<div id="result" role="status" hidden><strong></strong><p></p></div>
+</section>
+<div class="note"><svg><use href="#lock"/></svg>Private by design. Your data stays in your browser.</div>
+</main>
+<dialog><button id="close" aria-label="Close">×</button><h2>How it works</h2>
+<p>Paste an English message or choose a screenshot. For images, BeHuman uses Tesseract to read the text. Check the wording and remove unrelated messages before scanning.</p>
+<p>A Naive Bayes model compares words and word pairs with patterns learned from labeled SMS messages. Related dataset: the <a href="https://archive.ics.uci.edu/dataset/228/sms+spam+collection">UCI SMS Spam Collection</a> by Almeida and Hidalgo (<a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>). Training used cleaned, deduplicated messages.</p>
+<p>The model can miss scams, especially new ones. It doesn’t verify senders or open links. Both image reading and classification happen in this browser.</p></dialog>
+</body></html>
