@@ -8,12 +8,12 @@ from sklearn.model_selection import cross_val_score
 from train import split_messages
 
 path = sys.argv[1] if len(sys.argv) > 1 else 'spam.csv'
-X_train, X_test, y_train, y_test = split_messages(path)
+train_mess, test_mess, train_label, test_label = split_messages(path)
 
 # Load only the local model created by train.py.
 model = joblib.load('spam_detector.pkl')
-cv_scores = cross_val_score(model, X_train, y_train, cv=5)
-accuracy = model.score(X_test, y_test)
+cv_scores = cross_val_score(model, train_mess, train_label, cv=5)
+accuracy = model.score(test_mess, test_label)
 
 js = """
 const predict = require('./docs/model.js');
@@ -22,10 +22,10 @@ const messages = JSON.parse(require('fs').readFileSync(0, 'utf8'));
 console.log(JSON.stringify(messages.map(t => predict(t, model))));
 """
 scores = json.loads(subprocess.check_output(
-    ['node', '-e', js], input=json.dumps(X_test.tolist()).encode()))
+    ['node', '-e', js], input=json.dumps(test_mess.tolist()).encode()))
 # A message without any known terms should have no JavaScript score.
-expected = model.predict_proba(X_test)[:, 1]
-features = model.named_steps['tfidf'].transform(X_test).getnnz(axis=1)
+expected = model.predict_proba(test_mess)[:, 1]
+features = model.named_steps['tfidf'].transform(test_mess).getnnz(axis=1)
 for score, probability, count in zip(scores, expected, features, strict=True):
     if count == 0:
         if score is not None:

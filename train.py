@@ -66,7 +66,7 @@ def export_model(pipeline):
 
 def main():
     path = sys.argv[1] if len(sys.argv) > 1 else 'spam.csv'
-    X_train, _, y_train, _ = split_messages(path)
+    train_mess, _, train_label, _ = split_messages(path)
 
     pipeline = Pipeline([
         ('tfidf', TfidfVectorizer(stop_words='english', lowercase=True,
@@ -74,7 +74,7 @@ def main():
         ('classifier', MultinomialNB(alpha=0.1))
     ])
 
-    pipeline.fit(X_train, y_train)
+    pipeline.fit(train_mess, train_label)
     joblib.dump(pipeline, "spam_detector.pkl")
     export_model(pipeline)
 
