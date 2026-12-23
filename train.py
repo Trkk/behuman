@@ -29,7 +29,7 @@ def split_messages(path):
     # If the same message has two different labels, remove both copies.
     df = df.drop_duplicates(subset='text', keep=False)
     if set(df['label']) != {'ham', 'spam'}:
-        raise ValueError("Expected 'ham' and 'spam' in the v1 column.")
+        raise ValueError("Expected 'ham' and 'spam' in the label column.")
     # Use the same 80/20 split for training and verification.
     return train_test_split(
         df['text'],
